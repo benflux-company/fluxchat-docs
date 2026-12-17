@@ -811,22 +811,10 @@ fluxchat kb crawl --url https://acme.com/sitemap.xml --sitemap --max-pages 20`} 
             </Callout>
 
             <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-5 dark:border-amber-900 dark:bg-amber-950/30">
-              <p className="mb-3 text-sm font-semibold text-amber-800 dark:text-amber-300">Sandbox credentials — public, do not use for production</p>
-              <div className="grid gap-2 text-sm font-mono">
-                <div className="flex gap-3"><span className="w-28 shrink-0 text-muted-foreground">Dashboard</span><a className="text-primary hover:underline break-all" href="https://dev.fluxchat-corp.com" target="_blank" rel="noreferrer">https://dev.fluxchat-corp.com</a></div>
-                <div className="flex gap-3"><span className="w-28 shrink-0 text-muted-foreground">Login</span><span className="break-all select-all">heyakaf832@ocuser.com</span></div>
-                <div className="flex gap-3"><span className="w-28 shrink-0 text-muted-foreground">Password</span><span className="select-all">Test1234567890@</span></div>
-                <div className="flex gap-3"><span className="w-28 shrink-0 text-muted-foreground">Org ID</span><span className="break-all select-all">ba134db3-993d-4076-8431-bb2c922d4db2</span></div>
-                <div className="flex gap-3"><span className="w-28 shrink-0 text-muted-foreground">API Key</span><span className="break-all select-all text-xs">fc_prod_f45868df738ddbec537c6c929570f1dad830fb0ca0cd5f82652e9eb7db4ede16</span></div>
-                <div className="flex gap-3"><span className="w-28 shrink-0 text-muted-foreground">Base URL</span><span className="break-all select-all">https://dev-api.fluxchat-corp.com/api/v2</span></div>
-              </div>
-              <p className="mt-3 text-xs text-amber-700 dark:text-amber-400">
-                Note: the key is prefixed <Code>fc_prod_</Code> for historical reasons — it is a dev/sandbox key, not a production one. Don&apos;t let the prefix mislead you.
-              </p>
-              <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
-                Note: normal FluxChat dashboards log in via single sign-on (SSO) — there is no email/password form on the main login screen.
-                This sandbox account is an exception: it authenticates through the legacy email/password fallback at{' '}
-                <a className="underline" href="https://dev.fluxchat-corp.com/login/legacy" target="_blank" rel="noreferrer">/login/legacy</a>, kept specifically so this sandbox works without creating a real SSO identity.
+              <p className="mb-2 text-sm font-semibold text-amber-800 dark:text-amber-300">Sandbox access on request</p>
+              <p className="text-sm text-amber-800 dark:text-amber-300">
+                Sandbox credentials are no longer published here. Contributors receive a personal sandbox login and API key on request
+                from the FluxChat team, so every access can be traced and revoked individually.
               </p>
             </div>
 
@@ -844,7 +832,7 @@ fluxchat kb crawl --url https://acme.com/sitemap.xml --sitemap --max-pages 20`} 
             <P>Use a phrase that could not possibly come from the AI general knowledge — something invented and specific. This eliminates false positives.</P>
             <CodeBlock filename="test-capture.http" code={`POST https://dev-api.fluxchat-corp.com/api/v2/public/bot/pages
 Content-Type: application/json
-X-API-Key: fc_prod_f45868df738ddbec537c6c929570f1dad830fb0ca0cd5f82652e9eb7db4ede16
+X-API-Key: YOUR_SANDBOX_API_KEY
 
 {
   "url": "https://test.example.com/about",
@@ -859,7 +847,7 @@ X-API-Key: fc_prod_f45868df738ddbec537c6c929570f1dad830fb0ca0cd5f82652e9eb7db4ed
             <P>Now ask the bot something only answerable from that captured content.</P>
             <CodeBlock filename="test-ask.http" code={`POST https://dev-api.fluxchat-corp.com/api/v2/public/bot/ask
 Content-Type: application/json
-X-API-Key: fc_prod_f45868df738ddbec537c6c929570f1dad830fb0ca0cd5f82652e9eb7db4ede16
+X-API-Key: YOUR_SANDBOX_API_KEY
 
 {
   "message": "Who founded FluxTest and what is their slogan?"
